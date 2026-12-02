@@ -1,97 +1,47 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoAlfa from "@/assets/logo-alfa.png";
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const navLinks = [
     { href: "/#inicio", label: "Início" },
+    { href: "/#criacao", label: "Criação" },
     { href: "/#servicos", label: "Serviços" },
     { href: "/#resultados", label: "Resultados" },
-    { href: "/blog", label: "Blog" },
+    { href: "/#videos", label: "Vídeos" },
     { href: "/#sobre", label: "Sobre" },
+    { href: "/blog", label: "Blog" },
     { href: "/#contato", label: "Contato" },
   ];
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <a href="#inicio" className="flex items-center gap-2">
-          <img src={logoAlfa} alt="S.Alfa MKT Logo" className="h-12 w-auto" />
-        </a>
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black shadow-lg">
+      <div className="container mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between gap-4">
+        <a href="/#inicio" onClick={closeMenu} className="flex items-center shrink-0" aria-label="S.Alfa MKT - início">
+          <img src={logoAlfa} alt="S.Alfa MKT" className="h-11 sm:h-12 w-auto max-w-[190px] object-contain" />
+        </a>
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-3 xl:gap-5">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`text-sm transition-colors duration-300 hover:text-primary ${link.href === "/blog" ? "font-bold text-primary" : "font-medium text-foreground/80"}`}
-            >
-              {link.label}
-            </a>
+            <a key={link.href} href={link.href} className="whitespace-nowrap text-[12px] xl:text-[13px] font-semibold text-foreground hover:text-primary transition-colors">{link.label}</a>
           ))}
         </nav>
-
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="https://wa.me/5561992380077"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="hero" size="default">
-              Fale Conosco
-            </Button>
-          </a>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-foreground p-2"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <a href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" className="hidden lg:block shrink-0">
+          <Button variant="hero" size="default">Fale Conosco</Button>
+        </a>
+        <button type="button" className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-foreground hover:bg-secondary transition-colors" onClick={() => setIsMobileMenuOpen((open) => !open)} aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
+          {isMobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
       </div>
-
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-background/98 backdrop-blur-md border-b border-border">
-          <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`py-2 transition-colors hover:text-primary ${link.href === "/blog" ? "font-bold text-primary" : "text-foreground/80"}`}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="https://wa.me/5561992380077"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="hero" className="w-full mt-2">
-                Fale Conosco
-              </Button>
-            </a>
+        <div id="mobile-navigation" className="lg:hidden border-t border-border bg-black max-h-[calc(100dvh-76px)] overflow-y-auto">
+          <nav aria-label="Navegação móvel" className="container mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
+            {navLinks.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-foreground hover:bg-secondary hover:text-primary transition-colors">{link.label}</a>)}
+            <a href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="pt-3"><Button variant="hero" className="w-full">Fale Conosco</Button></a>
           </nav>
         </div>
       )}
