@@ -1,99 +1,68 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroTeam from "@/assets/hero-bg.jpg";
 
-const Hero = () => {
-  return (
-    <section
-      id="inicio"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
-      
-      {/* Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/60 z-10" />
-      
-      {/* Red Glow Effect */}
-      <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] z-10" />
-
-      <div className="container mx-auto px-4 relative z-20">
-        <div className="max-w-4xl">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-2 mb-6 animate-fade-up">
-            <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-            <span className="text-sm font-medium text-primary">
-              Certificada pela Globo
-            </span>
+const Hero = () => (
+  <section id="inicio" className="relative isolate overflow-hidden bg-background pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+    <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: "linear-gradient(90deg, transparent 49.8%, hsl(0 0% 100% / .035) 50%, transparent 50.2%), linear-gradient(hsl(0 0% 100% / .025) 1px, transparent 1px)", backgroundSize: "80px 80px" }} />
+    <div className="pointer-events-none absolute -top-40 right-[-8rem] h-[34rem] w-[34rem] rounded-full bg-primary/15 blur-[110px]" />
+    <div className="container relative z-10 mx-auto px-4 sm:px-6">
+      <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
+        <div className="min-w-0">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
+            <Sparkles className="h-4 w-4 text-primary" />
+            <span className="text-[11px] font-extrabold uppercase tracking-[.16em] text-foreground/85 sm:text-xs">Agência de publicidade · Comunicação 360°</span>
           </div>
-
-          {/* Main Headline */}
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-            Seu negócio{" "}
-            <span className="text-gradient">vendendo mais</span>{" "}
-            em até 90 dias
+          <h1 className="max-w-3xl text-[2.65rem] font-black leading-[.99] tracking-[-.055em] text-foreground sm:text-6xl lg:text-[4.45rem] xl:text-[5rem]">
+            Ideias que <span className="text-gradient">chamam atenção.</span><br />
+            Estratégia que gera <span className="text-primary">movimento.</span>
           </h1>
-
-          {/* Subheadline */}
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl animate-fade-up" style={{ animationDelay: "0.2s" }}>
-            Gestão de tráfego pago, publicidade online e offline, nacional e internacional, 
-            produção audiovisual e estratégias de vendas que realmente 
-            funcionam. Multiplique o faturamento da sua empresa.
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Somos a Studio Alfa: agência de publicidade e comunicação integrada. Criamos campanhas, filmes comerciais, conteúdo, mídia e experiências digitais para aproximar marcas, pessoas e oportunidades.
           </p>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-            <a
-              href="https://wa.me/5561992380077?text=Olá! Gostaria de agendar uma sessão estratégica."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="hero" size="lg" className="w-full sm:w-auto">
-                Sessão Estratégica Grátis
-                <ArrowRight className="ml-2" />
-              </Button>
+          <div className="mt-7 inline-flex max-w-xl flex-col rounded-2xl border border-primary/35 bg-primary/[.08] px-5 py-4 sm:flex-row sm:items-center sm:gap-4"><p className="text-3xl font-black tracking-tight text-white sm:text-4xl">+R$ 10 milhões</p><p className="max-w-xs text-xs font-bold uppercase leading-relaxed tracking-[.12em] text-white/75 sm:text-sm">em faturamento gerado para nossos clientes</p></div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="https://wa.me/5561992380077?text=Olá! Quero um diagnóstico estratégico para minha empresa." target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <Button variant="hero" size="lg" className="w-full sm:w-auto">Vamos conversar <ArrowRight className="ml-2" /></Button>
             </a>
-            <a href="#servicos">
-              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto">
-                <Play className="mr-2" />
-                Ver Serviços
-              </Button>
+            <a href="#criacao" className="w-full sm:w-auto">
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto"><Play className="mr-2" /> Conheça nossa criação</Button>
             </a>
           </div>
-
-          {/* Stats Preview */}
-          <div className="flex flex-wrap gap-8 mt-12 animate-fade-up" style={{ animationDelay: "0.4s" }}>
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-primary">+R$10M</p>
-              <p className="text-sm text-muted-foreground">em faturamento gerado para nossos clientes</p>
+          <div className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-3">
+            {["Campanhas online e offline", "Filmes e produção audiovisual", "Estratégia, mídia e performance"].map((item) => (
+              <div key={item} className="flex items-start gap-2 text-xs font-semibold leading-relaxed text-muted-foreground sm:text-sm">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{item}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <div><p className="text-3xl font-black tracking-tight text-foreground">7<span className="text-primary">+</span></p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.15em] text-muted-foreground">Anos de atuação</p></div>
+            <div className="h-10 w-px bg-border" />
+            <div><p className="text-3xl font-black tracking-tight text-foreground">360<span className="text-primary">°</span></p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.15em] text-muted-foreground">Visão integrada</p></div>
+            <div className="h-10 w-px bg-border" />
+            <div><p className="text-2xl font-black tracking-tight text-foreground">BR <span className="text-primary">+</span> Mundo</p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.15em] text-muted-foreground">Atuação nacional e internacional</p></div>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full min-w-0 max-w-2xl lg:max-w-none">
+          <div className="absolute -inset-5 rounded-[2rem] bg-primary/15 blur-3xl" />
+          <div className="absolute -right-4 -top-4 z-20 h-24 w-24 rounded-full border border-primary/30" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-card shadow-2xl sm:rounded-[2rem]">
+            <img src={heroTeam} alt="Estrutura criativa e produção da S.Alfa MKT" className="aspect-[4/4.25] w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/10" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-white/75">Uma operação. Múltiplas frentes.</p>
+              <p className="mt-2 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl">Da primeira ideia à campanha no ar.</p>
             </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-foreground">7+</p>
-              <p className="text-sm text-muted-foreground">anos de mercado</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-foreground">27+</p>
-              <p className="text-sm text-muted-foreground">parceiros colaboradores</p>
-            </div>
+          </div>
+          <div className="relative z-20 -mt-4 ml-auto mr-3 w-fit rounded-xl border border-white/10 bg-[#111] px-5 py-4 shadow-2xl sm:absolute sm:-bottom-6 sm:-left-8 sm:ml-0 sm:mr-0">
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-white/75">S.Alfa MKT</p>
+            <p className="mt-1 text-sm font-extrabold text-white">Publicidade + criação + performance</p>
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
-        <div className="w-6 h-10 border-2 border-foreground/30 rounded-full flex items-start justify-center p-1">
-          <div className="w-1.5 h-3 bg-primary rounded-full animate-pulse" />
-        </div>
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
